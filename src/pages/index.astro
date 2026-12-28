@@ -9,9 +9,112 @@ const services=[['AI-Powered Web Development','Built for your next chapter.','Mo
 <Layout>
 <section class="hero"><div class="hero-topline"><span>AI-POWERED WEB DEVELOPER</span><span>WEBSITES / WEB APPS / VIBE CODING</span></div><div class="hero-content"><p class="hero-kicker">TAIMOOR MATEEN / AI-POWERED WEB DEVELOPMENT</p><h1><span class="line">Turning ideas into</span><span class="line"><i>remarkable digital</i></span><span class="line"><i>experiences.</i></span></h1><div class="hero-intro"><p>I create modern websites, interactive experiences and custom web apps that help your business make a stronger first impression.</p><div class="hero-cta-row"><a class="button primary magnetic" href="#work">Explore My Work <span>↘</span></a><a class="button secondary" href="#contact">Let’s Talk <span>↗</span></a></div></div></div><div class="hero-stage"><HeroStudio client:load/></div></section><section class="portfolio-facts"><p class="eyebrow">THE WORK BEHIND THE CRAFT</p><h2>Ideas become <i>experiences.</i></h2><div class="facts-panel"><div><strong>{projectCount}</strong><span>Selected web projects</span></div><div><strong>04</strong><span>Areas of web expertise</span></div><div><strong>1:1</strong><span>Direct collaboration</span></div></div><p>Self-initiated websites and web app demonstrations. Explore the live work below.</p></section>
 <div class="marquee" aria-hidden="true"><div>CREATIVE DEVELOPMENT <b>◆</b> DIGITAL EXPERIENCES <b>◆</b> VIBE CODING <b>✳</b> CREATIVE DEVELOPMENT <b>◆</b> DIGITAL EXPERIENCES <b>◆</b> VIBE CODING <b>✳</b></div></div>
-<section class="work section" id="work"><div class="section-intro reveal"><p class="eyebrow">01 / SELECTED WORK</p><h2>Selected websites.<br/><i>Built with purpose.</i><span class="tiny-count">({projectCount})</span></h2><p>A selection of self-initiated websites,<br/>web apps and creative experiments.<br/><span class="muted">Built to explore what’s possible.</span></p></div><div class="project-grid">{projects.map((p,i)=><article class:list={['project','reveal',i%2===1?'project-offset':'']} style={`--project-color:${p.color}`}><a class="project-visual tilt" style="aspect-ratio: 1.4" href={`/projects/${p.slug}/`} aria-label={`Explore ${p.label}`}><div class="preview-top"><span>● ● ●</span><span>{new URL(p.url).hostname}</span><span>↗</span></div>{p.image?<img src={p.image} alt={`Homepage screenshot of the ${p.label} live demo`} loading="lazy" width="1000" height="700"/>:<div class:list={['product-art',p.slug]}><div class="crm-art"><div class="crm-side">L<span>⌂</span><span>☷</span><span>◷</span></div><div class="crm-main"><small>WORKSPACE / OVERVIEW</small><h3>Everything.<br/>Moving forward.</h3><div class="crm-bars"><b></b><b></b><b></b><b></b><b></b><b></b></div></div></div></div>}<div class="preview-overlay"><span>{p.category.split(' · ')[0].toUpperCase()}</span><h3>{p.word}</h3><p>{p.slug==='leadpilot'?'LIVE APP SCREENSHOT · OPEN PROJECT':'LIVE HOMEPAGE SCREENSHOT · OPEN PROJECT'}</p></div><span class="project-arrow">↗</span></a><div class="project-info"><div><p class="eyebrow">0{i+1} / {p.category}</p><h3><a href={`/projects/${p.slug}/`}>{p.title}</a></h3><p class="project-short">{p.description}</p></div><a class="live-link" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${p.label} live website`}>Visit live ↗</a></div></article>)}</div></section>
+<section class="work section" id="work"><div class="section-intro reveal"><p class="eyebrow">01 / SELECTED WORK</p><h2>Selected websites.<br/><i>Built with purpose.</i><span class="tiny-count">({projectCount})</span></h2><p>A selection of self-initiated websites,<br/>web apps and creative experiments.<br/><span class="muted">Built to explore what’s possible.</span></p></div><div class="project-carousel" data-project-carousel>
+<div class="project-carousel-stage">
+{projects.map((p,i)=><article class:list={['project-slide',i===0?'is-active':'']} data-project-slide data-index={i} aria-hidden={i===0?'false':'true'} style={`--project-color:${p.color}`}>
+<div class="project-slide-copy">
+<div class="project-slide-meta"><span>0{i+1} / {projectCount}</span><span>{p.category}</span></div>
+<p class="eyebrow">SELECTED PROJECT / 0{i+1}</p>
+<h3>{p.title}<span>.</span></h3>
+<p class="project-slide-description">{p.description}</p>
+<div class="project-slide-features">{p.features.slice(0,2).map(feature=><span>{feature}</span>)}</div>
+<div class="project-slide-actions"><a class="button primary" href={`/projects/${p.slug}/`}>Explore project <span>↗</span></a><a class="project-demo-link" href={p.url} target="_blank" rel="noopener noreferrer">Visit live demo ↗</a></div>
+</div>
+<a class="project-slide-visual" href={`/projects/${p.slug}/`} aria-label={`View ${p.label} project details`}>
+<div class="project-visual-toolbar"><span><i></i><i></i><i></i></span><span>{new URL(p.url).hostname}</span><span>↗</span></div>
+{p.image&&<img src={p.image} alt={`Homepage screenshot of the ${p.label} demonstration website`} loading={i===0?'eager':'lazy'} width="1100" height="786"/>}
+<div class="project-visual-caption"><span>{p.category.split(' · ')[0].toUpperCase()}</span><strong>{p.word}</strong><small>LIVE DEMO PREVIEW</small></div>
+<span class="project-visual-open">↗</span>
+</a>
+</article>)}
+</div>
+<div class="project-carousel-controls">
+<div class="project-carousel-pagination" aria-label="Choose a project">{projects.map((p,i)=><button type="button" data-project-to={i} aria-label={`Show project ${i+1}: ${p.title}`} aria-pressed={i===0}>{String(i+1).padStart(2,'0')}</button>)}</div>
+<div class="project-carousel-count"><strong data-project-current>01</strong><span>/ {projectCount}</span></div>
+<div class="project-carousel-arrows"><button type="button" data-project-prev aria-label="Previous project">←</button><button type="button" data-project-next aria-label="Next project">→</button></div>
+</div>
+</div></section>
+
 <div class="craft-strip"><span>DESIGNED WITH INTENTION.</span><b>Developed to <i>stand out.</i></b><span>✳</span></div><section class="about section" id="about"><div class="about-art reveal" aria-hidden="true"><span class="identity-top">THE PERSON BEHIND THE PIXELS</span><span class="identity-monogram">TM</span><div class="identity-code">&lt;creativity&gt;<br/>&nbsp;&nbsp;curiosity + craft + code<br/>&lt;/creativity&gt;</div><div class="identity-bottom"><span>TAIMOOR<br/>MATEEN</span><b>✳</b></div></div><div class="about-copy"><p class="eyebrow reveal">02 / THE MIND BEHIND THE PIXELS</p><h2 class="reveal">Design, development<br/><i>and the details between.</i></h2><p class="about-lead reveal">I’m Taimoor Mateen.<br/><span class="muted">AI-Powered Web Developer<br/>& Creative Developer.</span></p><p class="reveal">I create modern websites, custom web applications, and intelligent digital experiences using modern frontend technologies and AI-assisted development.</p><p class="reveal">From the first interaction to the smallest detail, I bring design and development together to make ambitious ideas feel effortless.</p><a class="text-link reveal" href="#contact">Let’s create something meaningful <span>↗</span></a></div></section>
 <section class="services section" id="services"><div class="section-intro reveal"><p class="eyebrow">03 / WHAT I BRING TO THE TABLE</p><h2>Expertise built<br/><i>around your goals.</i></h2><p>Distinctive websites.<br/>Immersive digital experiences.</p></div><div class="service-list">{services.map((s,i)=><details class="service reveal" open={i===0}><summary><span class="service-number">0{i+1}</span><h3>{s[0]}</h3><span class="service-toggle">+</span></summary><div class="service-body"><div class="service-symbol" aria-hidden="true">{['✳','◈','◎','⌘','⤴'][i]}</div><div><h4>{s[1]}</h4><p>{s[2]}</p><span class="eyebrow">{s[3]}</span></div><a class="text-link" href="#contact">Discuss a project ↗</a></div></details>)}</div></section>
 <section class="benefits section" id="benefits"><div class="section-intro reveal"><p class="eyebrow">04 / THE BUSINESS SIDE</p><h2>Better experiences.<br/><i>Clearer business value.</i></h2><p>A website should support your business.<br/>Explore the numbers behind the idea.</p></div><div class="benefit-cards"><article class="reveal"><span>01 / GET FOUND</span><h3>One home.<br/>For your whole brand.</h3><p>Give visitors a clear place to understand your offer, explore your work and make an enquiry.</p></article><article class="reveal"><span>02 / MAKE IT CLEAR</span><h3>Less friction.<br/>A clearer next step.</h3><p>Thoughtful structure, responsive design and focused calls to action help visitors move from interest to enquiry.</p></article><article class="reveal"><span>03 / THINK IN VALUE</span><h3>See the potential.<br/>Check the maths.</h3><p>Use your own traffic, sales and margin assumptions to estimate what additional enquiries could be worth.</p></article></div><div class="profit-intro reveal"><h3>What could a better website be worth?</h3><p>Example: 1,000 monthly visitors, an assumed enquiry-rate change from 1% to 3%, a 20% close rate, $500 average sale and 40% gross margin. After $100 in monthly website operating cost, the scenario produces <strong>$700 incremental monthly profit</strong>, before the excluded costs below.</p></div><ProfitCalculator client:load/></section><section class="process section"><p class="eyebrow reveal">05 / FROM WHAT IF TO WHAT’S NEXT</p><div class="process-title reveal"><h2>Great work starts<br/>with <i>understanding.</i></h2><p>A clear, collaborative path<br/>from idea to launch.</p></div><div class="process-grid">{[['Discover','Your goals, your audience, the right problem to solve.'],['Shape','A visual direction and experience with a clear purpose.'],['Build','Thoughtful development, interaction and refinement.'],['Launch','Responsive checks, final polish and a considered handover.']].map((s,i)=><div class="reveal"><span>0{i+1} /</span><h3>{s[0]}</h3><p>{s[1]}</p></div>)}</div></section>
 <section class="faqs section" id="faqs"><div class="section-intro reveal"><p class="eyebrow">BEFORE WE START</p><h2>Before we<br/><i>work together.</i></h2><p>A few practical details<br/>about starting a project.</p></div><div class="faq-list">{[['What can you build for my business?','Business websites, landing pages, creative interactive experiences, redesigns and custom web applications. We can agree the scope around your audience, goals and content.'],['Will my website work on mobile?','Responsive layouts are part of the build, with interfaces adapted for desktop, tablet and mobile devices.'],['Are these real client case studies?','The selected work here consists of self-initiated demonstration projects. They show the interfaces and ideas I can build; they are not claims of client revenue or results.'],['How do we start a project?','Share your idea, existing website if you have one, desired pages and timeline. Message me on WhatsApp, email me, use the Upwork link or prepare a brief in the form below. Communication is by text and email.']].map(([q,a],i)=><details class="faq-item reveal" open={i===0}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></section><section class="contact section" id="contact"><div class="contact-halo" aria-hidden="true"></div><p class="eyebrow reveal"><span class="status"></span> 06 / LET’S MAKE IT HAPPEN</p><h2 class="reveal">Let’s build your next<br/><i>digital experience.</i><span class="contact-asterisk">✳</span></h2><div class="contact-bottom"><div class="reveal"><p>Tell me what you’re imagining.<br/>Let’s find the right way to bring it to life.</p><div class="contact-channels"><a class="button primary" href="https://wa.me/923024058133" target="_blank" rel="noopener noreferrer">WhatsApp Me <span>↗</span></a><a class="button secondary" href="mailto:taimoormateen80@gmail.com">Email Me <span>↗</span></a><a class="text-link" href="https://www.upwork.com/freelancers/~0140fb2d4324cae6a4?mp_source=share" target="_blank" rel="noopener noreferrer">Upwork <span>↗</span></a></div><div class="contact-details"><a href="https://wa.me/923024058133" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span>0302 4058133</a><a href="mailto:taimoormateen80@gmail.com"><span>Email</span>taimoormateen80@gmail.com</a></div><p class="contact-note">Remote collaboration · Text & email communication</p></div><form id="brief-form" class="brief-form reveal"><h3>Shape your project brief</h3><label>Your name<input name="name" autocomplete="name" required placeholder="How should I address you?" maxlength="100"/></label><label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@company.com" maxlength="200"/></label><label>What would you like to build?<textarea name="message" rows="3" required minlength="10" maxlength="3000" placeholder="The idea, the goal, and your timeline…"></textarea></label><button class="text-link" type="submit">Copy brief for Upwork <span>↗</span></button><p class="form-note">This copies your brief so you can paste it into Upwork. Nothing is sent or stored.</p><p class="form-status" role="status" aria-live="polite"></p></form></div></section>
 </Layout>
+
+<style is:global>
+.project-carousel{position:relative}
+.project-carousel-stage{position:relative;min-height:540px}
+.project-slide{display:none;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);min-height:540px;overflow:hidden;border:1px solid rgba(164,205,244,.23);border-radius:22px;background:linear-gradient(130deg,rgba(20,39,60,.86),rgba(8,18,31,.91) 58%,rgba(15,39,62,.78));box-shadow:0 28px 80px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);isolation:isolate}
+.project-slide.is-active{display:grid;animation:projectSlideIn .55s cubic-bezier(.2,.75,.25,1) both}
+@keyframes projectSlideIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.project-slide-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(30px,4vw,64px);min-width:0}
+.project-slide-meta{display:flex;justify-content:space-between;gap:12px;width:100%;padding-bottom:24px;margin-bottom:36px;border-bottom:1px solid rgba(166,204,239,.17);font:10px/1.5 monospace;letter-spacing:1px;color:#a9c8e5;text-transform:uppercase}
+.project-slide-meta span:last-child{text-align:right;color:#819bb5}
+.project-slide-copy>.eyebrow{color:#9bcafa;font-size:10px;letter-spacing:1.4px;margin:0 0 18px}
+.project-slide-copy h3{font-size:clamp(34px,4vw,58px);font-weight:550;letter-spacing:-.055em;line-height:1.08;margin:0 0 22px;color:#f1f6fc}
+.project-slide-copy h3 span{color:#91caff}
+.project-slide-description{font-size:14px;line-height:1.9;color:#aebfd1;max-width:460px;margin:0}
+.project-slide-features{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 30px}
+.project-slide-features span{font-size:10px;line-height:1.4;color:#c5d9ec;border:1px solid rgba(145,202,255,.22);background:rgba(145,202,255,.055);border-radius:999px;padding:8px 12px}
+.project-slide-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:auto}
+.project-slide-actions .button{border-radius:8px;padding:14px 18px;font-size:12px}
+.project-demo-link{font-size:12px;color:#b8d9f7;border-bottom:1px solid rgba(145,202,255,.38);padding:8px 0}
+.project-demo-link:hover{color:#fff;border-color:#fff}
+.project-slide-visual{position:relative;display:block;min-width:0;min-height:540px;margin:14px;border:1px solid rgba(172,210,247,.25);border-radius:15px;overflow:hidden;background:#0a1522;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+.project-visual-toolbar{position:absolute;z-index:3;top:0;left:0;right:0;height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;background:rgba(5,13,23,.78);border-bottom:1px solid rgba(183,216,246,.17);backdrop-filter:blur(16px);font:9px monospace;letter-spacing:.3px;color:#c1d7ec}
+.project-visual-toolbar>span:first-child{display:flex;gap:5px}
+.project-visual-toolbar i{display:block;width:6px;height:6px;border-radius:50%;background:#91caff8c}
+.project-visual-toolbar>span:last-child{font-size:14px;color:#91caff}
+.project-slide-visual>img{display:block;width:100%;height:100%;min-height:540px;object-fit:cover;object-position:top center;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s;filter:brightness(.9) saturate(.88)}
+.project-slide-visual:hover>img{transform:scale(1.035);filter:brightness(1) saturate(1)}
+.project-visual-caption{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:75px 28px 26px;background:linear-gradient(transparent,rgba(3,12,23,.9));pointer-events:none}
+.project-visual-caption>span{font:9px monospace;letter-spacing:1.6px;color:#c1ddf7}
+.project-visual-caption strong{font-size:clamp(32px,4vw,60px);line-height:1;letter-spacing:-.06em;color:#f2f7fd;text-shadow:0 4px 24px #0008}
+.project-visual-caption small{font:9px monospace;letter-spacing:1.2px;color:#a7c4e1}
+.project-visual-open{position:absolute;right:20px;bottom:20px;width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(210,233,255,.65);border-radius:50%;background:rgba(145,202,255,.88);color:#092039;font-size:19px;box-shadow:0 0 30px rgba(145,202,255,.28)}
+.project-carousel-controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:22px 4px 0}
+.project-carousel-pagination{display:flex;flex-wrap:wrap;gap:8px}
+.project-carousel-pagination button{width:39px;height:35px;border:1px solid rgba(145,202,255,.2);border-radius:7px;background:rgba(145,202,255,.035);color:#91a9c2;font:10px monospace;transition:all .25s}
+.project-carousel-pagination button:hover,.project-carousel-pagination button[aria-pressed=true]{background:rgba(145,202,255,.14);border-color:#91caff9c;color:#d8edff;box-shadow:0 0 22px rgba(145,202,255,.1)}
+.project-carousel-count{display:flex;align-items:baseline;gap:7px;font:11px monospace;color:#829ab3}
+.project-carousel-count strong{font-size:17px;font-weight:500;color:#c5e2ff}
+.project-carousel-arrows{display:flex;justify-content:flex-end;gap:9px}
+.project-carousel-arrows button{width:42px;height:42px;border:1px solid rgba(145,202,255,.28);border-radius:50%;background:rgba(145,202,255,.06);color:#c7e4ff;font-size:18px;transition:all .25s}
+.project-carousel-arrows button:hover{background:#91caff;color:#0a2036;border-color:#91caff;transform:translateY(-2px)}
+@media(max-width:900px){.project-slide,.project-slide.is-active{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:490px}.project-slide-visual,.project-slide-visual>img{min-height:490px}.project-slide-copy{padding:28px}.project-slide-meta{margin-bottom:28px}.project-slide-description{font-size:13px}.project-slide-features{margin:20px 0}.project-slide-copy h3{font-size:clamp(29px,4.5vw,42px)}}
+@media(max-width:700px){.project-carousel-stage{min-height:0}.project-slide,.project-slide.is-active{display:none;grid-template-columns:1fr;min-height:0;border-radius:16px}.project-slide.is-active{display:grid}.project-slide-copy{order:2;padding:24px 22px 27px}.project-slide-meta{padding-bottom:15px;margin-bottom:22px;font-size:9px}.project-slide-copy>.eyebrow{font-size:9px;margin-bottom:13px}.project-slide-copy h3{font-size:34px;margin-bottom:14px}.project-slide-description{font-size:13px;line-height:1.8}.project-slide-features{gap:7px;margin:18px 0 22px}.project-slide-features span{font-size:9px;padding:7px 10px}.project-slide-actions{gap:14px}.project-slide-actions .button{font-size:11px;padding:13px 15px}.project-demo-link{font-size:11px}.project-slide-visual{order:1;min-height:0;height:auto;aspect-ratio:1.16;margin:9px 9px 0;border-radius:11px}.project-slide-visual>img{height:100%;min-height:0;aspect-ratio:1.16;object-fit:cover;object-position:top center}.project-visual-toolbar{height:31px;font-size:8px;padding:0 10px}.project-visual-caption{padding:50px 18px 17px}.project-visual-caption strong{font-size:36px}.project-visual-caption>span,.project-visual-caption small{font-size:8px}.project-visual-open{width:34px;height:34px;right:13px;bottom:13px;font-size:16px}.project-carousel-controls{grid-template-columns:1fr auto;gap:12px;padding-top:17px}.project-carousel-pagination{gap:5px}.project-carousel-pagination button{width:31px;height:31px;font-size:9px}.project-carousel-count{display:none}.project-carousel-arrows button{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.project-slide.is-active{animation:none}.project-slide-visual>img,.project-carousel-arrows button{transition:none}}
+</style>
+<script>
+const initProjectCarousel = () => {
+  document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
+    if (carousel.dataset.initialized === 'true') return;
+    carousel.dataset.initialized = 'true';
+    const slides = Array.from(carousel.querySelectorAll('[data-project-slide]'));
+    const dots = Array.from(carousel.querySelectorAll('[data-project-to]'));
+    const current = carousel.querySelector('[data-project-current]');
+    let active = 0;
+    const show = (index) => {
+      active = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const selected = i === active;
+        slide.classList.toggle('is-active', selected);
+        slide.setAttribute('aria-hidden', selected ? 'false' : 'true');
+      });
+      dots.forEach((dot, i) => {
+        dot.setAttribute('aria-pressed', i === active ? 'true' : 'false');
+      });
+      if (current) current.textContent = String(active + 1).padStart(2, '0');
+    };
+    dots.forEach((dot) => dot.addEventListener('click', () => show(Number(dot.dataset.projectTo))));
+    carousel.querySelector('[data-project-prev]')?.addEventListener('click', () => show(active - 1));
+    carousel.querySelector('[data-project-next]')?.addEventListener('click', () => show(active + 1));
+    carousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(active - 1);
+      if (event.key === 'ArrowRight') show(active + 1);
+    });
+  });
+};
+document.addEventListener('astro:page-load', initProjectCarousel);
+initProjectCarousel();
+</script>
