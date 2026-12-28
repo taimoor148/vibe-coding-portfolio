@@ -228,4 +228,51 @@ initProjectCarousel();
 .project-visual-caption{padding-top:110px}
 @media(max-width:900px){.project-carousel-stage{min-height:530px}.project-slide,.project-slide.is-active{height:530px;min-height:530px}.project-slide-visual{height:500px;min-height:500px}.project-slide-visual>img{height:100%;min-height:0}}
 @media(max-width:700px){.project-carousel-stage{min-height:0}.project-slide,.project-slide.is-active{height:auto;min-height:0}.project-slide-copy{min-height:345px;overflow:visible}.project-slide-description{min-height:6.5em;-webkit-line-clamp:4}.project-slide-features{min-height:34px}.project-slide-visual{height:auto;min-height:0;aspect-ratio:1.2}.project-slide-visual>img{height:100%;min-height:0;aspect-ratio:1.2;object-fit:cover;object-position:top center}}
+
+/* Motion-graphics inspired carousel: layered, continuous movement */
+.project-carousel{isolation:isolate}
+.project-carousel-stage{position:relative;overflow:visible}
+.project-carousel-stage::before{
+ content:"";position:absolute;z-index:0;pointer-events:none;width:230px;height:230px;right:10%;top:12%;
+ border-radius:50%;background:radial-gradient(circle,rgba(106,183,255,.2),rgba(70,144,228,.06) 42%,transparent 72%);
+ filter:blur(12px);animation:workOrbDrift 9s ease-in-out infinite alternate;
+}
+.project-carousel-stage::after{
+ content:"";position:absolute;z-index:8;left:0;bottom:-12px;height:2px;width:100%;border-radius:9px;
+ background:linear-gradient(90deg,rgba(120,190,255,.08),rgba(155,211,255,.9),rgba(120,190,255,.08));
+ transform-origin:left;animation:workProgress 5.5s linear infinite;box-shadow:0 0 14px rgba(130,195,255,.45);
+}
+@keyframes workProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes workOrbDrift{0%{transform:translate3d(0,0,0) scale(.82)}50%{transform:translate3d(-55px,32px,0) scale(1.14)}100%{transform:translate3d(24px,-22px,0) scale(.94)}}
+.project-slide.is-active .project-slide-meta{animation:workTextReveal .65s .04s both}
+.project-slide.is-active .project-slide-copy>.eyebrow{animation:workTextReveal .65s .1s both}
+.project-slide.is-active .project-slide-copy h3{animation:workTitleRise .8s .14s cubic-bezier(.16,.8,.2,1) both}
+.project-slide.is-active .project-slide-description{animation:workTextReveal .7s .25s both}
+.project-slide.is-active .project-slide-features{animation:workTextReveal .7s .34s both}
+.project-slide.is-active .project-slide-actions{animation:workTextReveal .7s .43s both}
+@keyframes workTextReveal{from{opacity:0;transform:translate3d(0,18px,0);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes workTitleRise{from{opacity:0;transform:translate3d(0,32px,-24px) rotateX(-12deg);filter:blur(8px)}to{opacity:1;transform:translate3d(0,0,0) rotateX(0);filter:blur(0)}}
+.project-slide.is-active .project-slide-visual{animation:workVisualEnter .95s .12s cubic-bezier(.16,.8,.2,1) both}
+@keyframes workVisualEnter{from{opacity:0;transform:translate3d(46px,0,48px) rotateY(-9deg) scale(.94);filter:blur(9px)}to{opacity:1;transform:translate3d(0,0,34px) rotateY(0) scale(1);filter:blur(0)}}
+.project-slide-visual{transform-style:preserve-3d;will-change:transform}
+.project-slide-visual::before{
+ content:"";position:absolute;z-index:2;inset:-35%;pointer-events:none;
+ background:linear-gradient(112deg,transparent 38%,rgba(210,237,255,.02) 43%,rgba(210,237,255,.2) 49%,rgba(210,237,255,.035) 54%,transparent 60%);
+ transform:translateX(-70%) rotate(8deg);animation:workGlassSweep 7s ease-in-out infinite;
+}
+@keyframes workGlassSweep{0%,18%{transform:translateX(-72%) rotate(8deg)}65%,100%{transform:translateX(72%) rotate(8deg)}}
+.project-slide.is-active .project-slide-visual>img{animation:workImageFloat 8s ease-in-out .8s infinite alternate}
+@keyframes workImageFloat{from{transform:translate3d(0,0,10px) scale(1.015)}to{transform:translate3d(-8px,-5px,20px) scale(1.055)}}
+.project-slide.is-active .project-visual-caption strong{animation:workWordReveal .9s .48s both}
+@keyframes workWordReveal{from{opacity:0;transform:translate3d(0,24px,20px);letter-spacing:.24em}to{opacity:1;transform:translate3d(0,0,0);letter-spacing:normal}}
+.project-slide-visual,.project-slide-copy{backface-visibility:hidden}
+@media(max-width:700px){
+ .project-carousel-stage::before{width:130px;height:130px;right:2%;top:26%}
+ .project-slide.is-active .project-slide-visual{animation:workTextReveal .7s .16s both}
+ .project-slide.is-active .project-slide-visual>img{animation:workImageFloat 9s ease-in-out .8s infinite alternate}
+}
+@media(prefers-reduced-motion:reduce){
+ .project-carousel-stage::before,.project-carousel-stage::after,.project-slide.is-active .project-slide-meta,.project-slide.is-active .project-slide-copy>.eyebrow,.project-slide.is-active .project-slide-copy h3,.project-slide.is-active .project-slide-description,.project-slide.is-active .project-slide-features,.project-slide.is-active .project-slide-actions,.project-slide.is-active .project-slide-visual,.project-slide.is-active .project-slide-visual>img,.project-slide-visual::before,.project-slide.is-active .project-visual-caption strong{animation:none!important;filter:none!important}
+}
+
 </style>
