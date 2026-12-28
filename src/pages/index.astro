@@ -94,6 +94,31 @@ const initProjectCarousel = () => {
     const dots = Array.from(carousel.querySelectorAll('[data-project-to]'));
     const current = carousel.querySelector('[data-project-current]');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const supportsFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const resetTilt = () => {
+      const activeSlide = carousel.querySelector('[data-project-slide].is-active');
+      if (activeSlide) {
+        activeSlide.style.setProperty('--tilt-x', '0deg');
+        activeSlide.style.setProperty('--tilt-y', '0deg');
+        activeSlide.style.setProperty('--glow-x', '78%');
+        activeSlide.style.setProperty('--glow-y', '15%');
+      }
+    };
+    if (supportsFinePointer && !reduceMotion) {
+      carousel.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        const slide = carousel.querySelector('[data-project-slide].is-active');
+        if (!slide) return;
+        const rect = slide.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        slide.style.setProperty('--tilt-y', ((x - .5) * 3.2).toFixed(2) + 'deg');
+        slide.style.setProperty('--tilt-x', ((.5 - y) * 2.4).toFixed(2) + 'deg');
+        slide.style.setProperty('--glow-x', (x * 100).toFixed(1) + '%');
+        slide.style.setProperty('--glow-y', (y * 100).toFixed(1) + '%');
+      });
+      carousel.addEventListener('pointerleave', resetTilt);
+    }
     let active = 0;
     let timer;
     const show = (index) => {
@@ -131,6 +156,65 @@ document.addEventListener('astro:page-load', initProjectCarousel);
 initProjectCarousel();
 </script>
 <style is:global>
+/* Premium 3D glass treatment for the selected-work carousel */
+.project-carousel{perspective:1800px;isolation:isolate}
+.project-carousel-stage{perspective:1800px;transform-style:preserve-3d}
+.project-slide{
+  --tilt-x:0deg;--tilt-y:0deg;
+  position:relative;transform-style:preserve-3d;
+  transform:perspective(1600px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition:transform .65s cubic-bezier(.2,.75,.2,1),border-color .5s,box-shadow .5s;
+  border-color:rgba(164,211,255,.3);
+  background:
+    radial-gradient(ellipse at var(--glow-x,78%) var(--glow-y,15%),rgba(116,190,255,.18),transparent 38%),
+    linear-gradient(132deg,rgba(26,54,82,.76),rgba(7,17,31,.9) 52%,rgba(20,51,79,.74));
+  box-shadow:0 34px 100px rgba(0,0,0,.38),0 0 0 1px rgba(190,225,255,.035),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(120,185,240,.1);
+}
+.project-slide::before{
+  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 12%,rgba(207,235,255,.08) 30%,rgba(255,255,255,.025) 43%,transparent 61%);
+  transform:translateZ(2px);opacity:.85;
+}
+.project-slide::after{
+  content:"";position:absolute;inset:-1px;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(125deg,rgba(174,220,255,.5),transparent 28%,transparent 67%,rgba(108,174,240,.23));
+  filter:blur(18px);opacity:.34;animation:glassEdgePulse 7s ease-in-out infinite alternate;
+}
+@keyframes glassEdgePulse{from{opacity:.2;filter:blur(14px)}to{opacity:.55;filter:blur(24px)}}
+.project-slide.is-active{animation:projectSlideIn .75s cubic-bezier(.16,.75,.2,1) both,glassFloat 7s ease-in-out .8s infinite}
+@keyframes glassFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.project-slide-copy{position:relative;z-index:2;transform:translateZ(24px)}
+.project-slide-meta{border-color:rgba(180,220,255,.2)}
+.project-slide-copy h3{text-shadow:0 5px 28px rgba(100,175,245,.14)}
+.project-slide-features span{background:linear-gradient(145deg,rgba(190,225,255,.13),rgba(130,190,245,.035));border-color:rgba(170,218,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 5px 18px rgba(0,0,0,.12);backdrop-filter:blur(12px)}
+.project-slide-visual{
+  transform:translateZ(34px);transform-style:preserve-3d;
+  border-color:rgba(185,222,255,.34);
+  box-shadow:0 28px 65px rgba(0,0,0,.48),0 0 35px rgba(95,170,240,.1),inset 0 1px 0 rgba(255,255,255,.2);
+  background:rgba(9,22,38,.7);
+}
+.project-slide-visual::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(120deg,rgba(210,237,255,.16),transparent 24%,transparent 72%,rgba(120,190,255,.12));
+  mix-blend-mode:screen;
+}
+.project-slide-visual>img{transform:translateZ(10px) scale(1.015);filter:brightness(.93) saturate(.96);transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s}
+.project-slide-visual:hover>img{transform:translateZ(24px) scale(1.055);filter:brightness(1.04) saturate(1.08)}
+.project-visual-toolbar{background:rgba(5,14,27,.58);border-color:rgba(195,228,255,.2);box-shadow:0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(24px) saturate(150%)}
+.project-visual-caption{background:linear-gradient(transparent,rgba(3,12,23,.94));text-shadow:0 4px 24px #000}
+.project-visual-open{border-color:rgba(230,245,255,.8);background:linear-gradient(145deg,rgba(203,232,255,.96),rgba(116,184,245,.86));box-shadow:0 0 0 5px rgba(145,202,255,.08),0 0 35px rgba(145,202,255,.42);backdrop-filter:blur(12px);transform:translateZ(48px);transition:transform .35s,box-shadow .35s}
+.project-slide-visual:hover .project-visual-open{transform:translateZ(58px) rotate(45deg);box-shadow:0 0 0 8px rgba(145,202,255,.1),0 0 42px rgba(145,202,255,.6)}
+.project-carousel-pagination button,.project-carousel-arrows button{backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.project-carousel-pagination button[aria-pressed=true]{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 28px rgba(145,202,255,.17)}
+@media(max-width:700px){
+ .project-slide,.project-slide.is-active{transform:none;animation:projectSlideIn .55s ease both}
+ .project-slide-copy,.project-slide-visual{transform:none}
+ .project-slide.is-active{animation:projectSlideIn .55s ease both}
+}
+@media(prefers-reduced-motion:reduce){
+ .project-slide,.project-slide.is-active,.project-slide::after{animation:none!important;transition:none!important;translate:none!important;transform:none!important}
+}
+
 /* Consistent slide dimensions and a cleaner, larger presentation */
 .project-carousel-stage{min-height:590px}
 .project-slide,.project-slide.is-active{min-height:590px;height:590px;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
