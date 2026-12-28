@@ -93,7 +93,9 @@ const initProjectCarousel = () => {
     const slides = Array.from(carousel.querySelectorAll('[data-project-slide]'));
     const dots = Array.from(carousel.querySelectorAll('[data-project-to]'));
     const current = carousel.querySelector('[data-project-current]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let active = 0;
+    let timer;
     const show = (index) => {
       active = (index + slides.length) % slides.length;
       slides.forEach((slide, i) => {
@@ -101,20 +103,45 @@ const initProjectCarousel = () => {
         slide.classList.toggle('is-active', selected);
         slide.setAttribute('aria-hidden', selected ? 'false' : 'true');
       });
-      dots.forEach((dot, i) => {
-        dot.setAttribute('aria-pressed', i === active ? 'true' : 'false');
-      });
+      dots.forEach((dot, i) => dot.setAttribute('aria-pressed', i === active ? 'true' : 'false'));
       if (current) current.textContent = String(active + 1).padStart(2, '0');
     };
-    dots.forEach((dot) => dot.addEventListener('click', () => show(Number(dot.dataset.projectTo))));
-    carousel.querySelector('[data-project-prev]')?.addEventListener('click', () => show(active - 1));
-    carousel.querySelector('[data-project-next]')?.addEventListener('click', () => show(active + 1));
+    const stop = () => { if (timer) window.clearInterval(timer); timer = undefined; };
+    const start = () => {
+      stop();
+      if (reduceMotion || document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
+      timer = window.setInterval(() => show(active + 1), 5500);
+    };
+    dots.forEach((dot) => dot.addEventListener('click', () => { show(Number(dot.dataset.projectTo)); start(); }));
+    carousel.querySelector('[data-project-prev]')?.addEventListener('click', () => { show(active - 1); start(); });
+    carousel.querySelector('[data-project-next]')?.addEventListener('click', () => { show(active + 1); start(); });
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', start);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('focusout', (event) => { if (!carousel.contains(event.relatedTarget)) start(); });
     carousel.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft') show(active - 1);
-      if (event.key === 'ArrowRight') show(active + 1);
+      if (event.key === 'ArrowLeft') { show(active - 1); start(); }
+      if (event.key === 'ArrowRight') { show(active + 1); start(); }
     });
+    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+    start();
   });
 };
 document.addEventListener('astro:page-load', initProjectCarousel);
 initProjectCarousel();
 </script>
+<style is:global>
+/* Consistent slide dimensions and a cleaner, larger presentation */
+.project-carousel-stage{min-height:590px}
+.project-slide,.project-slide.is-active{min-height:590px;height:590px;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
+.project-slide-copy{min-height:0;overflow:hidden}
+.project-slide-meta{min-height:40px}
+.project-slide-copy h3{min-height:1.12em}
+.project-slide-description{min-height:7.2em;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.project-slide-features{min-height:38px}
+.project-slide-visual{height:560px;min-height:560px}
+.project-slide-visual>img{height:100%;min-height:0;object-fit:cover;object-position:center top}
+.project-visual-caption{padding-top:110px}
+@media(max-width:900px){.project-carousel-stage{min-height:530px}.project-slide,.project-slide.is-active{height:530px;min-height:530px}.project-slide-visual{height:500px;min-height:500px}.project-slide-visual>img{height:100%;min-height:0}}
+@media(max-width:700px){.project-carousel-stage{min-height:0}.project-slide,.project-slide.is-active{height:auto;min-height:0}.project-slide-copy{min-height:345px;overflow:visible}.project-slide-description{min-height:6.5em;-webkit-line-clamp:4}.project-slide-features{min-height:34px}.project-slide-visual{height:auto;min-height:0;aspect-ratio:1.2}.project-slide-visual>img{height:100%;min-height:0;aspect-ratio:1.2;object-fit:cover;object-position:top center}}
+</style>
