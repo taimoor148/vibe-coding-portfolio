@@ -14,11 +14,13 @@ export default function CircularProjects({ items, radius = 570, autoRotateSpeed 
     if (!section || !ring || !items.length) return;
     let frame = 0;
     let previousTime = 0;
+    let previousScrollY = window.scrollY;
     const onScroll = () => {
       const bounds = section.getBoundingClientRect();
-      const range = section.offsetHeight - window.innerHeight;
-      const progress = range > 0 ? Math.min(1, Math.max(0, -bounds.top / range)) : 0;
-      rotation.current = progress * 360;
+      const deltaY = window.scrollY - previousScrollY;
+      previousScrollY = window.scrollY;
+      const isVisible = bounds.bottom > 0 && bounds.top < window.innerHeight;
+      if (isVisible && deltaY !== 0) rotation.current += deltaY * 0.45;
       scrolling.current = true;
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       timeoutRef.current = setTimeout(() => { scrolling.current = false; }, 180);
