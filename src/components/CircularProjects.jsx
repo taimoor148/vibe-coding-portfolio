@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import './circular-projects.css';
+import '../styles/circular-projects.css';
 
 export default function CircularProjects({ items, radius = 570, autoRotateSpeed = 0.018 }) {
   const sectionRef = useRef(null);
