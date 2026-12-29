@@ -1,4 +1,4 @@
-.circular-projects{--gallery-radius:570px;height:100svh;position:relative;isolation:isolate;overflow:clip;background:transparent;border:0;box-shadow:none;border-radius:0;margin:0 0 20px;color:inherit}
+.circular-projects{--gallery-radius:570px;height:200svh;position:relative;isolation:isolate;overflow:clip;background:transparent;border:0;box-shadow:none;border-radius:0;margin:0 0 20px;color:inherit}
 .circular-projects__sticky{height:100svh;min-height:680px;position:sticky;top:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:28px 5% 25px}
 .circular-projects__topline,.circular-projects__footer{display:flex;justify-content:space-between;gap:20px;align-items:center;font:10px/1.5 monospace;letter-spacing:1.2px;color:#69686c;position:relative;z-index:5}
 .circular-projects__topline b,.circular-projects__footer b{color:#4145ed;font-size:16px;margin-left:8px}
