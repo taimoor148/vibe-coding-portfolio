@@ -1,5 +1,18 @@
 export const projects = [
   {
+    slug: 'opoc-architects',
+    title: 'OPOC Architects',
+    label: 'OPOC Architects & Builders',
+    category: 'Architecture · Website concept',
+    url: 'https://opoc-architects-concept.vercel.app/',
+    color: '#8d79b8',
+    image: null,
+    word: 'OPOC',
+    description: 'A premium architecture and builders website concept showcasing the studio, its services and selected work.',
+    features: ['Architecture and construction presentation', 'Selected project showcase', 'Responsive website experience'],
+    tech: ['Astro', 'JavaScript', 'CSS'],
+  },
+  {
   slug: 'mexi-bean-express',
   title: 'Mexi Bean Express',
   label: 'Mexi Bean Express Website Redesign',
