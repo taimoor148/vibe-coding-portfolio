@@ -6,7 +6,7 @@ export const projects = [
     category: 'Architecture · Website concept',
     url: 'https://opoc-architects-concept.vercel.app/',
     color: '#8d79b8',
-    image: null,
+    image: 'https://www.opocarchitects.com/wp-content/uploads/2025/02/Front-Elevation-Daylight-1024x709.webp',
     word: 'OPOC',
     description: 'A premium architecture and builders website concept showcasing the studio, its services and selected work.',
     features: ['Architecture and construction presentation', 'Selected project showcase', 'Responsive website experience'],
