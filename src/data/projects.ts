@@ -6,7 +6,7 @@ export const projects = [
     category: 'Home services · Website concept',
     url: 'https://ingeniousgroup-tau.vercel.app/',
     color: '#e6b52d',
-    image: null,
+    image: 'https://image.thum.io/get/width/1200/crop/800/noanimate/https://ingeniousgroup-tau.vercel.app/',
     word: 'INGENIOUS',
     description: 'A conversion-focused website concept for a Sydney building contractor, bringing fencing, gates, decks, roofing and renovation services together under one brand.',
     features: ['Multi-service builder presentation', 'Project and service showcases', 'Quote enquiry form and chat assistant'],
