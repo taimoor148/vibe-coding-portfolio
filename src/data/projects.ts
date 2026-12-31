@@ -57,10 +57,3 @@ export const projects = [
  },
  {slug:'leadpilot',title:'LeadPilot',label:'LeadPilot CRM',category:'Product · Web application',url:'https://leadpilot-astro.vercel.app/app',color:'#8fa8ed',image:null,word:'LEADPILOT',description:'A CRM workspace whose public sign-in page introduces lead imports, quotes and scheduled follow-ups. Workspace functionality requires authentication and has not been independently tested.',features:['Public sign-in interface','Account creation entry point','Lead, quote and follow-up product positioning'],tech:['Astro']},
 ];
-
-const shots = 'https://raw.githubusercontent.com/taimoor148/vibe-coding-portfolio/phase-2/real-project-screenshots/public/images/projects/';
-const thumbs: Record<string, string> = { 'mexi-bean-express': 'mexi-bean', 'law-firm': 'justice-desk', construction: 'primebuild', salon: 'glitz-glam', veloce: 'veloce', 'ridgeline-roofing': 'ridgeline', leadpilot: 'leadpilot' };
-for (const p of projects) {
-  if (thumbs[p.slug]) p.image = shots + thumbs[p.slug] + '.jpg';
-  if (p.slug === 'opoc-architects') p.image = 'https://image.thum.io/get/width/1200/crop/857/noanimate/' + p.url;
-}
